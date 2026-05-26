@@ -1,0 +1,34 @@
+
+# single gpu test
+
+srun -n 1 -p gpu --gres=gpu:1 \
+    apptainer exec --nv \
+        --bind /home/omjadhav/ankush/container/torch/testing:/code \
+        --pwd /code \
+        /home/omjadhav/ankush/container/torch/torch.sif \
+        torchrun \
+            --nnodes=1 \
+            --nproc-per-node=1 \
+            --rdzv-id=10 \
+            --rdzv-backend=c10d \
+            --rdzv-endpoint=localhost:29500 \
+            /code/02_mnist_code_ddp.py --epochs=2 --batch-size=32
+
+
+# multi gpu test
+
+srun -n 1 -p gpu --gres=gpu:2 \
+    apptainer exec --nv \
+        --bind /home/omjadhav/ankush/container/torch/testing:/code \
+        --pwd /code \
+        /home/omjadhav/ankush/container/torch/torch.sif \
+        torchrun \
+            --nnodes=1 \
+            --nproc-per-node=2 \
+            --rdzv-id=10 \
+            --rdzv-backend=c10d \
+            --rdzv-endpoint=localhost:29500 \
+            /code/02_mnist_code_ddp.py --epochs=2 --batch-size=32
+
+
+# slurm 
