@@ -1,0 +1,30 @@
+
+# single gpu test
+
+srun -N 1 -p gpu --gres=gpu:1 \
+    apptainer exec --nv \
+        --bind /home/omjadhav/ankush/container/tensorflow/testing:/code \
+        --pwd /code \
+        /home/omjadhav/ankush/container/tensorflow/tensorflow.sif \
+        python /code/02_mnist_code_ddp.py --epochs=2 --batch-size=256
+
+# multi gpu test
+
+srun -N 1 -p gpu --gres=gpu:2 \
+    apptainer exec --nv \
+        --bind /home/omjadhav/ankush/container/tensorflow/testing:/code \
+        --pwd /code \
+        /home/omjadhav/ankush/container/tensorflow/tensorflow.sif \
+        python /code/02_mnist_code_ddp.py --epochs=2 --batch-size=256
+
+
+# slurm
+
+TensorFlow multi-node support is basically dead:
+
+- MultiWorkerMirroredStrategy exists but is notoriously buggy and unmaintained
+- No equivalent of torchrun — you have to manually set TF_CONFIG JSON on every node
+- NCCL integration is weaker, fault tolerance is poor
+- Horovod was the go-to fix but it's also mostly abandoned now
+- The TF team has shifted focus to single-host multi-GPU only
+ 

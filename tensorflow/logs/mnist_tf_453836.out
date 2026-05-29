@@ -1,0 +1,42 @@
+==========================================
+SLURM_CLUSTER_NAME = paramprabha
+SLURM_JOB_ACCOUNT = cdac
+SLURM_JOB_ID = 453836
+SLURM_JOB_NAME = mnist_tf_ddp
+SLURM_JOB_NODELIST = rpgpu017
+SLURM_JOB_USER = omjadhav
+SLURM_JOB_UID = 52009
+SLURM_JOB_PARTITION = gpu
+SLURM_TASK_PID = 65796
+SLURM_SUBMIT_DIR = /home/omjadhav/ankush/container/tensorflow
+SLURM_CPUS_ON_NODE = 1
+SLURM_NTASKS = 1
+SLURM_TASK_PID = 65796
+==========================================
+====================================
+Node: rpgpu017
+GPUs: 2
+Starting TensorFlow MirroredStrategy inside Apptainer
+====================================
+[INFO] Number of GPUs: 2
+[INFO] Loaded MNIST from PyTorch raw files
+Epoch [1] | Train Loss: 1.4194 | Acc: 50.33% | Time: 59.94s
+Epoch [1] | Test  Loss: 3.5406 | Acc: 50.71% | Time: 3.80s
+Epoch [2] | Train Loss: 0.3698 | Acc: 88.10% | Time: 14.92s
+Epoch [2] | Test  Loss: 1.5153 | Acc: 74.09% | Time: 0.65s
+Epoch [3] | Train Loss: 0.2056 | Acc: 94.32% | Time: 14.93s
+Epoch [3] | Test  Loss: 0.4828 | Acc: 89.80% | Time: 0.65s
+Epoch [4] | Train Loss: 0.1482 | Acc: 96.07% | Time: 14.92s
+Epoch [4] | Test  Loss: 0.2230 | Acc: 95.11% | Time: 0.65s
+Epoch [5] | Train Loss: 0.1180 | Acc: 96.94% | Time: 14.93s
+Epoch [5] | Test  Loss: 0.2651 | Acc: 94.08% | Time: 0.65s
+Epoch [6] | Train Loss: 0.0957 | Acc: 97.54% | Time: 14.91s
+Epoch [6] | Test  Loss: 0.3439 | Acc: 95.05% | Time: 0.64s
+Epoch [7] | Train Loss: 0.0903 | Acc: 97.63% | Time: 14.94s
+Epoch [7] | Test  Loss: 0.1333 | Acc: 96.79% | Time: 0.65s
+Epoch [8] | Train Loss: 0.0825 | Acc: 97.85% | Time: 14.92s
+Epoch [8] | Test  Loss: 0.1119 | Acc: 97.59% | Time: 0.65s
+Epoch [9] | Train Loss: 0.0721 | Acc: 98.13% | Time: 14.92s
+Epoch [9] | Test  Loss: 0.1106 | Acc: 97.55% | Time: 0.64s
+Epoch [10] | Train Loss: 0.0704 | Acc: 98.21% | Time: 14.93s
+Epoch [10] | Test  Loss: 0.1587 | Acc: 96.82% | Time: 0.65s
