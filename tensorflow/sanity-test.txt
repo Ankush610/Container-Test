@@ -1,0 +1,2 @@
+
+apptainer run --nv --bind ./testing/output:/output --bind ./testing:/code ../../siffiles/tensorflow.sif jupyter+tensorboard

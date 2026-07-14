@@ -1,0 +1,6 @@
+apptainer exec --nv \
+  --bind /home/admin/Desktop/ankush/container-test/Container-Test/jax/data:/data \
+  --bind /home/admin/Desktop/ankush/container-test/Container-Test/jax:/code \
+  --bind /home/admin/Desktop/ankush/container-test/Container-Test/jax:/output \
+  /home/admin/Desktop/ankush/container-test/siffiles/jax.sif \
+  /opt/entrypoint.sh train --script /code/train.py -- --epochs 10 --data_dir /data/MNIST/raw --output_dir /output

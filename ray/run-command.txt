@@ -1,0 +1,2 @@
+
+python mnist_ray_train.py --num-workers 1 --use-gpu --epochs 10 --batch-size 32 --lr 0.01
