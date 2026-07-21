@@ -1,0 +1,68 @@
+# Container images (Singularity/Apptainer) - multi-GB, don't belong in git
+*.sif
+*.sandbox/
+ 
+# # Datasets
+# data/
+# *.csv
+# *.csv.gz
+# MNIST/
+# *-idx3-ubyte
+# *-idx3-ubyte.gz
+# *-idx1-ubyte
+# *-idx1-ubyte.gz
+ 
+# Training/run outputs
+output/
+outputs/
+results/
+logs/
+*.log
+*.out
+*.err
+events.out.tfevents.*
+*.tfevents.*
+
+# Model artifacts / checkpoints
+*.pb
+*.skops
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+checkpoints/
+*_model/
+saved_model/
+variables/
+
+# MLflow
+mlflow.db
+mlartifacts/
+mlruns/
+
+# Jupyter
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+*-checkpoint.py
+
+# Generated reports/plots
+classification_report.txt
+confusion_matrix.png
+feature_importance.png
+
+# Editor/OS swap & junk files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Misc scratch
+*.tmp

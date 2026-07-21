@@ -1,0 +1,11 @@
+step 1 -----
+mkdir -p ~/.cache/huggingface
+
+step 2 -----
+export HF_TOKEN=<your_hf_token>
+
+step 3 -----
+apptainer exec --bind ~/.cache/huggingface:/model/hf-cache --env HF_HOME=/model/hf-cache --env HF_TOKEN=$HF_TOKEN vllm.sif python3 download_model.py Qwen/Qwen3.5-9B
+
+step 4 -----
+sbatch bench-demo.sh
